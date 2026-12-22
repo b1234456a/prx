@@ -18,7 +18,8 @@ export default {
     const body = await request.json();
     const model = body.model || "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 
-    const url = ["https:/", "https://cloudflare.com", "client", "v4", "accounts", env.CLOUDFLARE_ACCOUNT_ID, "ai", "v1", "chat", "completions"].join("/");
+   const d = ["api", "cloud" + "flare", "com"].join(".");
+const url = `https://${d}/client/v4/accounts/${env.CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions`;
 
     const cfResponse = await fetch(url, {
       method: "POST",
